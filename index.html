@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Материалы мастер-класса · Конструктор договоров в Lovable — Анна Райская</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f8fc;
+  --bg-soft: #e8f1fb;
+  --ink: #0a2540;
+  --ink-soft: #3d5878;
+  --ink-muted: #6b8aae;
+  --ink-light: #a4b8d1;
+  --accent: #1e6bd4;
+  --accent-deep: #0d4a9c;
+  --cyan: #38b6ff;
+  --cyan-soft: #c5e6ff;
+  --cyan-bg: #eff7ff;
+  --white: #ffffff;
+  --line: #d9e6f4;
+  --line-soft: #ecf2f9;
+  --code-bg: #0e1f36;
+  --code-bg-light: #14283f;
+  --code-text: #d4e2f0;
+  --code-comment: #6b8aae;
+  --code-accent: #5ec8ff;
+  --success: #1aa564;
+  --success-bg: #d4f5e4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 900px 700px at 90% -5%, rgba(56, 182, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse 800px 600px at 5% 100%, rgba(30, 107, 212, 0.06), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* HERO */
+.hero { padding: 64px 0 48px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 100px; padding: 8px 18px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-soft);
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(13, 74, 156, 0.06);
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px; background: var(--cyan);
+  border-radius: 50%; box-shadow: 0 0 0 4px rgba(56, 182, 255, 0.2);
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 500; line-height: 1.08; letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.hero h1 em {
+  font-style: italic; font-weight: 400;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 18px; line-height: 1.55; color: var(--ink-soft);
+  max-width: 640px;
+}
+
+/* INTRO */
+.intro {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 20px; padding: 32px 36px; margin-bottom: 40px;
+  box-shadow: 0 8px 32px rgba(13, 74, 156, 0.04);
+}
+
+.intro-label {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+}
+
+.intro h2 {
+  font-family: 'Fraunces', serif; font-size: 24px;
+  font-weight: 500; color: var(--ink);
+  margin-bottom: 16px; letter-spacing: -0.01em;
+}
+
+.intro p {
+  font-size: 16px; line-height: 1.65; color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.intro p:last-of-type { margin-bottom: 0; }
+.intro p strong { color: var(--ink); font-weight: 700; }
+
+/* TOC */
+.toc {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-bottom: 56px;
+}
+
+.toc-item {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 14px; padding: 18px 16px;
+  text-decoration: none; color: var(--ink);
+  transition: all 0.15s;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.toc-item:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(13, 74, 156, 0.08);
+}
+
+.toc-num {
+  font-family: 'Fraunces', serif; font-size: 22px;
+  font-weight: 600; color: var(--accent); line-height: 1;
+}
+
+.toc-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+
+.toc-title {
+  font-size: 13px; font-weight: 600; color: var(--ink);
+  line-height: 1.3; margin-top: 2px;
+}
+
+/* STAGE BLOCK */
+.stage { margin-bottom: 80px; }
+
+.stage-header {
+  display: flex; align-items: baseline; gap: 18px;
+  margin-bottom: 24px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stage-num {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(44px, 7vw, 64px);
+  font-weight: 600; line-height: 1; letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stage-meta { flex: 1; }
+
+.stage-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.stage-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(24px, 3.6vw, 30px);
+  font-weight: 500; line-height: 1.2; letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.stage-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+
+/* GOAL CARD */
+.goal {
+  background: var(--cyan-bg);
+  border: 1px solid var(--cyan-soft);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.goal-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.goal p {
+  font-size: 15px; line-height: 1.6; color: var(--ink);
+  margin: 0;
+}
+
+.note {
+  background: var(--line-soft);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.note::before {
+  content: 'i';
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  background: var(--accent);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-weight: 600;
+  font-style: italic;
+  margin-top: 1px;
+}
+
+/* COPY BLOCK */
+.copy-block {
+  background: var(--code-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 16px 0 24px;
+  border: 1px solid var(--code-bg-light);
+}
+
+.copy-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 20px;
+  background: var(--code-bg-light);
+  border-bottom: 1px solid rgba(212, 226, 240, 0.08);
+}
+
+.copy-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--code-accent);
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: var(--white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.copy-btn:hover {
+  background: var(--accent-deep);
+  transform: translateY(-1px);
+}
+
+.copy-btn.copied {
+  background: var(--success);
+}
+
+.copy-btn svg {
+  width: 14px; height: 14px;
+}
+
+.copy-content {
+  padding: 24px 26px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--code-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+/* Кастомный скроллбар */
+.copy-content::-webkit-scrollbar {
+  width: 8px;
+}
+.copy-content::-webkit-scrollbar-track {
+  background: rgba(212, 226, 240, 0.05);
+}
+.copy-content::-webkit-scrollbar-thumb {
+  background: rgba(212, 226, 240, 0.2);
+  border-radius: 4px;
+}
+.copy-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 226, 240, 0.3);
+}
+
+/* HINT */
+.hint {
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-style: italic;
+  text-align: right;
+  margin-top: -16px;
+  margin-bottom: 24px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 40px 0 60px;
+  margin-top: 60px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+
+.footer strong { color: var(--accent); font-weight: 800; }
+
+/* Toast уведомление */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--white);
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 12px 32px rgba(13, 74, 156, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast svg {
+  width: 18px; height: 18px;
+  color: var(--cyan);
+}
+
+@media (max-width: 720px) {
+  .container { padding: 0 18px; }
+  .hero { padding: 48px 0 32px; }
+  .intro { padding: 24px 22px; border-radius: 16px; }
+  .toc { grid-template-columns: repeat(2, 1fr); }
+  .stage-header { gap: 12px; }
+  .copy-content { font-size: 12.5px; padding: 18px 20px; }
+  .copy-header { padding: 12px 16px; }
+  .goal { padding: 16px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Материалы мастер-класса
+  </div>
+
+  <h1>Конструктор договоров <em>в Lovable</em>: пошаговая методичка</h1>
+
+  <p class="hero-sub">Четыре этапа сборки. Один этап — один промпт. Скопируйте, вставьте в Lovable, проверьте результат. Между этапами — небольшая пауза, чтобы убедиться, что всё работает.</p>
+</section>
+
+
+<section class="intro">
+  <div class="intro-label">Как пользоваться</div>
+  <h2>Если вы смотрите запись мастер-класса</h2>
+
+  <p>Эта страница — точно те же промпты, которые я даю на эфире. Просто упакованные так, чтобы вы могли их удобно копировать в Lovable.</p>
+
+  <p><strong>Главный принцип проекта:</strong> используется один эталонный текст договора. Система меняет в нём только реквизиты и параметры — сами формулировки, нумерация и порядок разделов не трогаются.</p>
+
+  <p><strong>Этапов четыре.</strong> Один этап — один промпт. После каждого этапа проверяйте, что результат соответствует ожиданиям — и только потом переходите к следующему.</p>
+</section>
+
+
+<nav class="toc">
+  <a href="#stage1" class="toc-item">
+    <div class="toc-num">01</div>
+    <div class="toc-label">Этап 1</div>
+    <div class="toc-title">Каркас и живое превью</div>
+  </a>
+  <a href="#stage2" class="toc-item">
+    <div class="toc-num">02</div>
+    <div class="toc-label">Этап 2</div>
+    <div class="toc-title">Распознавание реквизитов через LLM</div>
+  </a>
+  <a href="#stage3" class="toc-item">
+    <div class="toc-num">03</div>
+    <div class="toc-label">Этап 3</div>
+    <div class="toc-title">Скачивание DOCX</div>
+  </a>
+  <a href="#stage4" class="toc-item">
+    <div class="toc-num">04</div>
+    <div class="toc-label">Этап 4</div>
+    <div class="toc-title">Поиск по ИНН (Dadata)</div>
+  </a>
+</nav>
+
+
+<!-- STAGE 1 -->
+<section class="stage" id="stage1">
+  <div class="stage-header">
+    <div class="stage-num">01</div>
+    <div class="stage-meta">
+      <div class="stage-label">Этап первый</div>
+      <h2 class="stage-title">Каркас и <em>живое превью</em></h2>
+    </div>
+  </div>
+
+  <div class="goal">
+    <div class="goal-label">Цель этапа</div>
+    <p>Получить страницу с формой слева и живым предпросмотром договора справа. Реквизиты пока вводятся вручную, без распознавания и без бэкенда. Это быстрый видимый результат и точка контроля.</p>
+  </div>
+
+  <div class="note">Скопируйте промпт ниже и вставьте в Lovable. После выполнения — проверьте, что у вас получилось две колонки: форма слева, превью договора справа.</div>
+
+  <div class="copy-block">
+    <div class="copy-header">
+      <span class="copy-label">Промпт · Этап 1</span>
+      <button class="copy-btn" data-target="prompt-1">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+          <path d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="btn-text">Скопировать</span>
+      </button>
+    </div>
+    <div class="copy-content" id="prompt-1">Создай веб-приложение «Конструктор договоров оказания услуг». Весь интерфейс на русском. На этом этапе НЕ подключай бэкенд, базу данных, распознавание реквизитов и скачивание файлов — только каркас, форму с ручным вводом и живое превью.
+
+=== PRD (требования к продукту). Следуй ему во всех последующих задачах. ===
+
+1. Назначение. Сервис формирует договор оказания услуг, подставляя в фиксированный шаблон реквизиты и параметры. Пользователь — не юрист и не программист.
+
+2. Главный принцип (не нарушать никогда). В работе используется ровно ОДИН эталонный шаблон договора (текст приведён в п. 7). Текст шаблона неизменен: система НЕ переписывает, НЕ сокращает и НЕ генерирует формулировки разделов сама. Меняются ТОЛЬКО подстановки в фигурных скобках {…}. Все остальные слова, знаки, нумерация и порядок разделов остаются как в эталоне.
+
+3. Что является подстановкой. Реквизиты заказчика, реквизиты исполнителя, номер и дата договора, город, предмет услуг, стоимость, сроки.
+
+4. Распознавание реквизитов (правило на будущее). Когда распознавание реквизитов из текста будет подключаться (следующий этап), оно выполняется языковой моделью (LLM) на защищённой серверной стороне — НЕ регулярными выражениями и НЕ ручным разбором строк. На текущем этапе распознавание не подключается; реквизиты вводятся вручную.
+
+5. Этапность. Работаем ИСКЛЮЧИТЕЛЬНО с этим одним видом договора. Другие типы и шаблоны не добавлять, пока это не будет отдельно поручено.
+
+6. Границы. Не добавляй функций, страниц, разделов и кнопок сверх описанного в текущей задаче.
+
+7. ЭТАЛОННЫЙ ТЕКСТ ДОГОВОРА (отображать дословно, менять только {…}):
+
+ДОГОВОР ОКАЗАНИЯ УСЛУГ № {номер договора}
+
+{город}                                                                «{дата договора}»
+
+{Преамбула заказчика}, именуемое в дальнейшем «Заказчик», с одной стороны, и {Преамбула исполнителя}, именуемое в дальнейшем «Исполнитель», с другой стороны, совместно именуемые «Стороны», заключили настоящий Договор о нижеследующем:
+
+1. ПРЕДМЕТ ДОГОВОРА
+1.1. Исполнитель обязуется оказать Заказчику {предмет услуг} (далее — «Услуги»), а Заказчик обязуется принять и оплатить Услуги в порядке и на условиях, предусмотренных настоящим Договором.
+
+2. СТОИМОСТЬ УСЛУГ И ПОРЯДОК ОПЛАТЫ
+2.1. Стоимость Услуг по настоящему Договору составляет {стоимость цифрами}, НДС не облагается в связи с применением Исполнителем упрощённой системы налогообложения.
+2.2. Заказчик производит оплату в течение {срок оплаты} рабочих дней с даты подписания Сторонами акта об оказании услуг путём перечисления денежных средств на расчётный счёт Исполнителя.
+
+3. СРОКИ И ПОРЯДОК ОКАЗАНИЯ УСЛУГ
+3.1. Срок оказания Услуг — {срок оказания услуг}.
+3.2. По окончании оказания Услуг Исполнитель направляет Заказчику акт об оказании услуг. Заказчик в течение {срок подписания акта} рабочих дней подписывает акт либо направляет мотивированный отказ от его подписания. В случае непоступления подписанного акта или мотивированного отказа в указанный срок Услуги считаются оказанными надлежащим образом.
+
+4. ОТВЕТСТВЕННОСТЬ СТОРОН
+4.1. За неисполнение или ненадлежащее исполнение обязательств по настоящему Договору Стороны несут ответственность в соответствии с действующим законодательством Российской Федерации.
+4.2. Стороны освобождаются от ответственности за частичное или полное неисполнение обязательств по настоящему Договору, если оно явилось следствием обстоятельств непреодолимой силы (форс-мажор).
+
+5. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ
+5.1. Настоящий Договор вступает в силу с даты его подписания обеими Сторонами и действует до полного исполнения Сторонами своих обязательств.
+5.2. Все споры и разногласия, возникающие из настоящего Договора, разрешаются Сторонами путём переговоров, а при недостижении согласия — в порядке, установленном законодательством Российской Федерации.
+5.3. Настоящий Договор составлен в двух экземплярах, имеющих равную юридическую силу, по одному для каждой из Сторон.
+
+6. РЕКВИЗИТЫ И ПОДПИСИ СТОРОН
+Две колонки рядом.
+Левая: ЗАКАЗЧИК: / {Наименование заказчика} / ИНН: {ИНН заказчика} / КПП: {КПП заказчика} / Адрес: {Адрес заказчика} / ____________ / {Инициалы заказчика}
+Правая: ИСПОЛНИТЕЛЬ: / {Наименование исполнителя} / ИНН: {ИНН исполнителя} / КПП: {КПП исполнителя} / Адрес: {Адрес исполнителя} / ____________ / {Инициалы исполнителя}
+
+ПРАВИЛА ПОДСТАНОВКИ:
+- {Преамбула заказчика} и {Преамбула исполнителя} формируются по типу стороны:
+   • ООО/АО/ПАО: «{Наименование}, в лице {Должность} {ФИО в род. падеже}, действующего на основании {Основание}»
+   • ИП: «{Наименование}, действующий на основании {Основание}» (без «в лице» и без должности)
+- Дату договора подставляй в формате «ДД» месяца ГГГГ г., как в примере: «17» мая 2026 г.
+- Пустое обязательное поле → жёлтая подсветка с точной подсказкой («Укажите наименование», «Укажите ИНН», «Укажите дату» и т. п.).
+- КПП — исключение: если пусто (например, у ИП), строку «КПП: …» не показывать вообще и не подсвечивать.
+
+=== ЗАДАЧА НА ЭТОТ ЭТАП ===
+
+ОБЩИЙ ВИД. Две колонки: слева форма, справа живой предпросмотр договора (обновляется сразу при вводе). На широком экране правая колонка «прилипает» при прокрутке; на телефоне — друг под другом (сначала форма, потом превью). Стиль чистый, деловой. Заголовок страницы: «Конструктор договоров оказания услуг».
+
+ЛЕВАЯ КОЛОНКА — ФОРМА. Три блока.
+
+Блок 1 — «Реквизиты заказчика». Набор редактируемых полей (пока пустые, с примерами-подсказками): Тип (переключатель «ООО»/«ИП»); Наименование (пример: ООО «Ромашка»); Должность подписанта (показывать только при «ООО», пример: Генеральный директор); ФИО подписанта в родительном падеже (пример: Иванова Ивана Ивановича); Основание полномочий (по умолчанию «Устава» для ООО, «свидетельства о государственной регистрации в качестве индивидуального предпринимателя» для ИП); ИНН; КПП; Адрес; Инициалы для подписи (пример: И.И. Иванов).
+
+Блок 2 — «Реквизиты исполнителя». Тот же набор полей, заполнен значениями по умолчанию: Тип ООО; Наименование ООО «Альфа-Консалтинг»; Должность Генеральный директор; ФИО Петрова Петра Петровича; Основание Устава; ИНН 7707654321; КПП 770701001; Адрес 119071, г. Москва, Ленинский пр-т, д. 15; Инициалы П.П. Петров.
+
+Блок 3 — «Параметры договора». Сворачивающийся, по умолчанию развёрнут.
+- Номер договора (текст), пример: УС-2026/0517-А
+- Город заключения (текст), по умолчанию: Москва
+- Дата договора (выбор даты)
+- Предмет услуг (многострочное), по умолчанию: консультационные услуги по правовому сопровождению бизнеса
+- Стоимость цифрами (текст), по умолчанию: 150 000 (Сто пятьдесят тысяч) рублей 00 копеек
+- Срок оказания услуг (текст), по умолчанию: до 30 июня 2026 года включительно
+- Срок оплаты, рабочих дней (число), по умолчанию: 10
+- Срок подписания акта, рабочих дней (число), по умолчанию: 5
+
+ПРАВАЯ КОЛОНКА — ПРЕДПРОСМОТР. Отображает эталонный текст из PRD (п. 7) дословно, подставляя значения формы в {…} по правилам подстановки. Ничего не дописывать и не переформулировать.
+
+Сделай строго то, что описано. Не добавляй других функций, страниц и кнопок.</div>
+  </div>
+</section>
+
+
+<!-- STAGE 2 -->
+<section class="stage" id="stage2">
+  <div class="stage-header">
+    <div class="stage-num">02</div>
+    <div class="stage-meta">
+      <div class="stage-label">Этап второй</div>
+      <h2 class="stage-title">Умная вставка реквизитов <em>через LLM</em></h2>
+    </div>
+  </div>
+
+  <div class="goal">
+    <div class="goal-label">Цель этапа</div>
+    <p>Добавить главную фишку — вставку реквизитов одним блоком и автоматическое распознавание языковой моделью, с правильными падежами.</p>
+  </div>
+
+  <div class="note">Перед этим этапом включите бэкенд (Lovable Cloud / AI) в настройках проекта. Без него распознавание работать не будет.</div>
+
+  <div class="copy-block">
+    <div class="copy-header">
+      <span class="copy-label">Промпт · Этап 2</span>
+      <button class="copy-btn" data-target="prompt-2">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+          <path d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="btn-text">Скопировать</span>
+      </button>
+    </div>
+    <div class="copy-content" id="prompt-2">Внеси изменения в существующее приложение. Не пересоздавай проект и не меняй эталонный текст договора из PRD. Добавляем распознавание реквизитов из текста через LLM.
+
+АРХИТЕКТУРА. Распознавание выполняется языковой моделью (LLM) на серверной стороне — НЕ регулярными выражениями. Включи бэкенд/ИИ-возможности Lovable. Ключи и вызовы модели держи на сервере, не во фронтенде.
+
+1. НОВЫЙ ВВОД РЕКВИЗИТОВ (для заказчика И для исполнителя).
+В каждом из блоков «Реквизиты заказчика» и «Реквизиты исполнителя»:
+- Сверху — большое многострочное поле «Вставьте реквизиты одним блоком» и кнопка «Распознать реквизиты».
+- Отдельные поля (Тип, Наименование, Должность, ФИО, Основание, ИНН, КПП, Адрес, Инициалы) собери в сворачивающийся блок (аккордеон) с заголовком «Распознанные реквизиты (можно отредактировать)».
+- У ЗАКАЗЧИКА аккордеон по умолчанию скрыт и появляется/раскрывается ТОЛЬКО после нажатия «Распознать реквизиты». До первого распознавания у заказчика видно только поле вставки и кнопку.
+- У ИСПОЛНИТЕЛЯ аккордеон показан сразу (свёрнутым) и заполнен прежними значениями по умолчанию; поле вставки — над ним, чтобы при желании перевставить реквизиты блоком и распознать заново.
+- После распознавания все поля остаются редактируемыми; правки сразу отражаются в превью.
+
+2. РАСПОЗНАВАНИЕ ЧЕРЕЗ LLM.
+Кнопка «Распознать реквизиты» отправляет вставленный текст в серверную функцию, которая вызывает LLM и возвращает СТРОГО валидный JSON (если поля нет в тексте — пустая строка):
+- type: "ООО" либо "ИП" (для АО/ПАО — логика юрлица, как у ООО)
+- name: наименование, как в тексте (например: ПАО «Аэрофлот»)
+- position_nom: должность в ИМЕНИТЕЛЬНОМ падеже (например: Генеральный директор; Председатель правления)
+- position_gen: та же должность в РОДИТЕЛЬНОМ падеже (например: Генерального директора; Председателя правления)
+- fio_nom: ФИО в ИМЕНИТЕЛЬНОМ падеже (например: Костин Андрей Леонидович)
+- fio_gen: ФИО в РОДИТЕЛЬНОМ падеже (например: Костина Андрея Леонидовича)
+- acting_form: "действующего" для подписанта мужского пола, "действующей" — женского; для ИП — "действующий"/"действующая" по полу
+- basis: основание полномочий (Устава; либо для ИП — свидетельства о государственной регистрации в качестве индивидуального предпринимателя)
+- inn, kpp, ogrn: номера (kpp и ogrn могут быть пустыми)
+- address: ТОЛЬКО почтовый адрес целиком, без ИНН/КПП/ОГРН и без меток (например: 191144, город Санкт-Петербург, Дегтярный пер., д. 11 литер а)
+- initials: инициалы в формате «И.О. Фамилия» (например: А.Л. Костин)
+В системном указании модели подчеркни: вернуть только валидный JSON без пояснений; падежи проставить грамотно по-русски; не выдумывать данные, которых нет в тексте.
+
+3. ЗАПОЛНЕНИЕ ПОЛЕЙ ИЗ JSON.
+JSON раскладывается по полям аккордеона: name, position_nom (поле «Должность»), fio_nom (поле «ФИО»), basis, inn, kpp, address, initials, type. Падежные формы (position_gen, fio_gen, acting_form) сохрани отдельно — они нужны для преамбулы. Поля остаются редактируемыми.
+
+4. ПРАВИЛЬНАЯ ПРЕАМБУЛА С ПАДЕЖАМИ.
+- Для ООО/АО/ПАО: «{name}, в лице {position_gen} {fio_gen}, {acting_form} на основании {basis}»
+  Пример: «ПАО «Аэрофлот», в лице Генерального директора Александровского Сергея Владимировича, действующего на основании Устава»
+- Для ИП: «{name}, {acting_form} на основании {basis}» (без «в лице» и без должности)
+Если пользователь правит «Должность»/«ФИО» вручную, преамбула может использовать отредактированные значения как есть.
+
+5. ОБЕ СТОРОНЫ ОБНОВЛЯЮТСЯ ВЕЗДЕ.
+И преамбула, и нижний блок «6. РЕКВИЗИТЫ И ПОДПИСИ СТОРОН» для ОБЕИХ сторон строятся из актуальных значений полей. После распознавания или ручной правки наименование, ИНН, КПП, адрес и инициалы меняются сразу и у заказчика, и у исполнителя.
+
+6. АДРЕС ЦЕЛИКОМ. Адрес сохраняй полностью (со всеми запятыми, корпусами, литерами), не обрезай до индекса — бери address из JSON как есть.
+
+Сохрани остальной текст договора и поведение без изменений. Не добавляй функций сверх описанного.</div>
+  </div>
+</section>
+
+
+<!-- STAGE 3 -->
+<section class="stage" id="stage3">
+  <div class="stage-header">
+    <div class="stage-num">03</div>
+    <div class="stage-meta">
+      <div class="stage-label">Этап третий</div>
+      <h2 class="stage-title">Кнопка <em>«Скачать DOCX»</em></h2>
+    </div>
+  </div>
+
+  <div class="goal">
+    <div class="goal-label">Цель этапа</div>
+    <p>Скачивать готовый договор файлом Word — с правильным оформлением, без служебной подсветки и с осмысленным именем файла.</p>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-header">
+      <span class="copy-label">Промпт · Этап 3</span>
+      <button class="copy-btn" data-target="prompt-3">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+          <path d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="btn-text">Скопировать</span>
+      </button>
+    </div>
+    <div class="copy-content" id="prompt-3">Внеси изменения в существующее приложение. Не пересоздавай проект и не меняй эталонный текст договора из PRD. Добавляем экспорт готового договора в Word (DOCX).
+
+1. КНОПКА.
+Добавь в шапку приложения (верхняя панель, справа) кнопку «Скачать DOCX». По клику формируется и скачивается файл договора в формате Word (.docx) — реальный файл DOCX, который открывается в Microsoft Word, а не PDF и не HTML.
+
+2. СОДЕРЖИМОЕ ФАЙЛА.
+В файл попадает тот же договор, что показан в превью, с уже подставленными значениями полей. Текст — эталонный из PRD, дословно.
+КРИТИЧЕСКИ ВАЖНО: служебная подсветка из превью (жёлтые placeholder вида «Укажите дату», «Укажите наименование» и т. п.) в файл попадать НЕ ДОЛЖНА — ни как текст, ни как заливка.
+
+3. ПРОВЕРКА ПЕРЕД СКАЧИВАНИЕМ.
+Если на момент нажатия есть незаполненные обязательные поля (те, что в превью подсвечены), не скачивай файл молча. Покажи короткое предупреждение со списком, чего не хватает (например: «Не заполнено: дата договора, наименование заказчика»), и предложи всё равно скачать или сначала дозаполнить. Если пользователь подтверждает скачивание — на месте таких полей в файле оставляй пустое место (пробел/прочерк), но БЕЗ текста-подсказки и без жёлтой заливки.
+Исключение прежнее: пустой КПП строку «КПП: …» не печатает вообще.
+
+4. ОФОРМЛЕНИЕ ФАЙЛА.
+- Формат страницы A4, книжная ориентация.
+- Поля страницы обычные (примерно 2 см сверху/снизу, 3 см слева, 1.5 см справа — стандарт делового документа).
+- Шрифт всего документа — Times New Roman, размер 12 пт, межстрочный интервал 1.15–1.5, выравнивание основного текста по ширине.
+- Заголовок договора — по центру, жирный, на 1–2 пункта крупнее основного текста. Текст заголовка — как в эталоне: «ДОГОВОР ОКАЗАНИЯ УСЛУГ № {номер договора}».
+- Заголовки разделов (1. ПРЕДМЕТ ДОГОВОРА и т. д.) — жирные.
+- Раздел «6. РЕКВИЗИТЫ И ПОДПИСИ СТОРОН» оформи таблицей из двух колонок (слева Заказчик, справа Исполнитель) БЕЗ видимых границ. Внутри ячеек — наименование, ИНН, КПП (если есть), адрес, строка «____________ / {инициалы}».
+
+5. ИМЯ ФАЙЛА.
+Сохраняй файл с осмысленным именем, например: «Договор {номер договора} {наименование заказчика}.docx». Недопустимые в имени символы замени на безопасные.
+
+Остальной интерфейс, превью и логику распознавания не меняй. Не добавляй функций сверх описанного.</div>
+  </div>
+</section>
+
+
+<!-- STAGE 4 -->
+<section class="stage" id="stage4">
+  <div class="stage-header">
+    <div class="stage-num">04</div>
+    <div class="stage-meta">
+      <div class="stage-label">Этап четвёртый</div>
+      <h2 class="stage-title">Поиск реквизитов <em>по ИНН (Dadata)</em></h2>
+    </div>
+  </div>
+
+  <div class="goal">
+    <div class="goal-label">Цель этапа</div>
+    <p>Вместо ручной вставки — ввести ИНН и подтянуть реквизиты из ЕГРЮЛ. Старый способ (вставка текстом) остаётся работать.</p>
+  </div>
+
+  <div class="note">Понадобится API-ключ Dadata. Регистрация на сайте dadata.ru — бесплатный тариф для тестирования. Ключ вводится в защищённом разделе секретов Lovable, не в коде.</div>
+
+  <div class="copy-block">
+    <div class="copy-header">
+      <span class="copy-label">Промпт · Этап 4</span>
+      <button class="copy-btn" data-target="prompt-4">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+          <path d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="btn-text">Скопировать</span>
+      </button>
+    </div>
+    <div class="copy-content" id="prompt-4">Внеси изменения в существующее приложение. Не пересоздавай проект и не меняй эталонный текст договора из PRD. Добавляем поиск реквизитов по ИНН через Dadata.
+
+БЕЗОПАСНОСТЬ КЛЮЧА (обязательное требование):
+- Ключ Dadata НЕ должен находиться во фронтенде ни в каком виде: ни в коде страницы, ни в .env (включая VITE_*), ни в localStorage. Переменные окружения фронтенда попадают в собранный клиентский код и видны в браузере — это недопустимо для секретного ключа.
+- Ключ Dadata храни ТОЛЬКО как серверный секрет бэкенда (Edge Function Secret / server-side secret), доступный исключительно серверной функции. Используем уже включённый бэкенд. Назови секрет понятно, например DADATA_API_KEY (если потребуется второй — DADATA_SECRET_KEY).
+- Сам ключ в код не вписывай — я введу его значение вручную в защищённом разделе секретов. Подскажи мне пошагово и явно, в каком именно разделе интерфейса Lovable я могу безопасно ввести этот секрет и как он должен называться.
+- Фронтенд обращается ТОЛЬКО к нашей серверной функции, а не к Dadata напрямую. Если ключ где-то ранее оказался во фронтенде или в .env — убери его оттуда и перенеси в серверный секрет.
+
+1. НОВЫЙ ЭЛЕМЕНТ В КАЖДОМ БЛОКЕ РЕКВИЗИТОВ (и заказчик, и исполнитель).
+Старое поле «Вставьте реквизиты одним блоком» и кнопку «Распознать реквизиты» ОСТАВЬ как есть. Рядом, над ним, добавь компактный поиск по ИНН:
+- Поле ввода «ИНН (или ОГРН)» с подсказкой формата.
+- Кнопка «Найти в ЕГРЮЛ».
+Это два независимых способа заполнить реквизиты: поиск по ИНН ИЛИ вставка текста. Оба ведут к одному результату — заполнению аккордеона «Распознанные реквизиты».
+
+2. ЛОГИКА ПОИСКА ПО ИНН.
+По кнопке «Найти в ЕГРЮЛ» серверная функция (читающая ключ из серверного секрета) обращается к Dadata (метод подсказок/поиска организации по ИНН — findById/party) и возвращает данные организации. Принимай как ИНН (10 или 12 цифр), так и ОГРН.
+Из ответа Dadata извлекай: наименование (краткое, с организационно-правовой формой), ИНН, КПП, ОГРН, юридический адрес, ФИО руководителя и его должность, а также тип (ООО/АО/ПАО → логика юрлица; ИП → логика ИП).
+
+3. СВЯЗКА С LLM ДЛЯ ПАДЕЖЕЙ.
+Dadata не возвращает падежные формы. Поэтому после получения данных от Dadata передай ФИО руководителя и должность в уже существующую LLM-функцию, чтобы получить: position_gen (должность в родительном падеже), fio_gen (ФИО в родительном падеже), acting_form («действующего»/«действующей» по полу), initials («И.О. Фамилия»). Остальные поля (наименование, ИНН, КПП, ОГРН, адрес) бери напрямую из Dadata без изменений.
+Итог разложи по тем же редактируемым полям аккордеона «Распознанные реквизиты», что и при распознавании текста. Поля остаются редактируемыми. Преамбула и нижний блок договора строятся из них по прежним правилам.
+
+4. ИНДИКАЦИЯ РЕЗУЛЬТАТА.
+- Во время запроса покажи состояние загрузки на кнопке («Поиск…»), кнопка временно недоступна.
+- При успехе покажи зелёную галочку и строку подтверждения, например: «✓ Найдено в ЕГРЮЛ: ООО «Ромашка»». Аккордеон с реквизитами раскрой автоматически.
+- Если по ИНН ничего не найдено — сообщение «Организация не найдена. Проверьте ИНН или введите реквизиты вручную».
+- Если запрос не прошёл (нет связи, ошибка ключа, превышен лимит) — понятное сообщение об ошибке и предложение воспользоваться ручной вставкой реквизитов. Технические детали ключа в сообщении не показывай.
+
+5. ВАЛИДАЦИЯ ВВОДА.
+Перед запросом проверь, что в поле введено 10 или 12 цифр (ИНН) либо 13/15 цифр (ОГРН/ОГРНИП). Если формат не тот — подскажи это, не отправляя запрос.
+
+Старый способ (вставка текста + «Распознать реквизиты») должен продолжать работать без изменений. Не добавляй функций сверх описанного.</div>
+  </div>
+</section>
+
+
+<div class="footer">
+  Материалы мастер-класса · <strong>Анна Райская</strong> · 2026
+</div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <span>Промпт скопирован — вставляйте в Lovable</span>
+</div>
+
+<script>
+const buttons = document.querySelectorAll('.copy-btn');
+const toast = document.getElementById('toast');
+let toastTimer;
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const targetId = btn.dataset.target;
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    const text = target.textContent;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      showSuccess(btn);
+    } catch (err) {
+      // Fallback для старых браузеров
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showSuccess(btn);
+      } catch (e) {
+        console.error('Не удалось скопировать:', e);
+      }
+      document.body.removeChild(textarea);
+    }
+  });
+});
+
+function showSuccess(btn) {
+  const btnText = btn.querySelector('.btn-text');
+  const originalText = btnText.textContent;
+
+  btn.classList.add('copied');
+  btnText.textContent = 'Скопировано';
+
+  setTimeout(() => {
+    btn.classList.remove('copied');
+    btnText.textContent = originalText;
+  }, 2000);
+
+  // Toast
+  clearTimeout(toastTimer);
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2500);
+}
+</script>
+
+</body>
+</html>
